@@ -746,30 +746,7 @@ final class GameControls extends View implements SensorEventListener {
     }
 
     // ---------------------------------------------------------------- touch
-    @Override public boolean onTouchEvent(MotionEvent event) {
-        syncContext();
-        int action=event.getActionMasked(),index=event.getActionIndex();
-        if(action==MotionEvent.ACTION_CANCEL) { releaseInput();return true; }
-        if((cursorContext&3)==1)return true;
-        if(editing)return editTouch(event);
-        int id=event.getPointerId(index);float x=event.getX(index),y=event.getY(index);long time=event.getEventTime();
-        if(action==MotionEvent.ACTION_DOWN||action==MotionEvent.ACTION_POINTER_DOWN) {
-            pointerDown(id,x,y,time);invalidate();
-        } else if(action==MotionEvent.ACTION_MOVE) {
-            visualState(visualBefore);
-            for(int sample=0;sample<=event.getHistorySize();++sample)for(int p=0;p<event.getPointerCount();++p) {
-                boolean history=sample<event.getHistorySize();
-                pointerMove(event.getPointerId(p),history?event.getHistoricalX(p,sample):event.getX(p),
-                    history?event.getHistoricalY(p,sample):event.getY(p),history?event.getHistoricalEventTime(sample):time);
-            }
-            // A camera drag redraws nothing: this layer composes over the game every frame it changes.
-            visualState(visualAfter);
-            if(!java.util.Arrays.equals(visualBefore,visualAfter))invalidate();
-        } else if(action==MotionEvent.ACTION_UP||action==MotionEvent.ACTION_POINTER_UP) {
-            pointerUp(id,x,y,time);invalidate();
-        }
-        return true;
-    }
+
     /** The original weapon bar's settled rectangle and card pitch, while it is shown on foot. */
     private float[] weaponBar() {
         if(!playing||editing||(weaponSlots&BAR_SHOWN)==0)return null;
