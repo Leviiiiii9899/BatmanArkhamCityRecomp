@@ -671,11 +671,16 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         else if (key == KeyEvent.KEYCODE_DPAD_DOWN) vk = 0x28;
         else if (key == KeyEvent.KEYCODE_DPAD_LEFT) vk = 0x25;
         else if (key == KeyEvent.KEYCODE_DPAD_RIGHT) vk = 0x27;
+                else if (key == KeyEvent.KEYCODE_DPAD_RIGHT) vk = 0x27;
         else if (key == KeyEvent.KEYCODE_TAB) vk = 9;
-        if (vk != 0 && (event.getAction() == KeyEvent.ACTION_DOWN || event.getAction() == KeyEvent.ACTION_UP)) {
-            nativeKey(vk, event.getAction() == KeyEvent.ACTION_DOWN);
-            return true;
-        }
-        return super.dispatchKeyEvent(event);
-    }
+        else if (key == KeyEvent.KEYCODE_SHIFT_LEFT || key == KeyEvent.KEYCODE_SHIFT_RIGHT) vk = 0x10;
+        else if (key == KeyEvent.KEYCODE_CTRL_LEFT || key == KeyEvent.KEYCODE_CTRL_RIGHT) vk = 0x11;
+             else if (key == KeyEvent.KEYCODE_ALT_LEFT || key == KeyEvent.KEYCODE_ALT_RIGHT) vk = 0x12;
+     if (vk != 0 && (event.getAction() == KeyEvent.ACTION_DOWN || event.getAction() == KeyEvent.ACTION_UP)) {
+         nativeKey(vk, event.getAction() == KeyEvent.ACTION_DOWN);
+         return true;
+     }
+     return super.dispatchKeyEvent(event);
+ }
+
 }
