@@ -621,10 +621,17 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     }
     private long backDownTime = -1;
     private boolean backConsumed;
-    @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
-        if (started && controls != null && controls.gamepadMotion(event)) return true;
+        @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (started && controls != null) {
+            if (controls.gamepadMotion(event)) return true;
+            if ((event.getSource() & android.view.InputDevice.SOURCE_MOUSE) == android.view.InputDevice.SOURCE_MOUSE) {
+                if (!controls.hasFocus()) controls.requestFocus();
+                if (controls.onGenericMotionEvent(event)) return true;
+            }
+        }
         return super.dispatchGenericMotionEvent(event);
     }
+
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int key = event.getKeyCode(), vk = 0;
         if (started && controls != null && key != KeyEvent.KEYCODE_BACK && controls.gamepadKey(event)) return true;
